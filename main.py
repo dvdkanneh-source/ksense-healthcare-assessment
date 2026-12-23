@@ -62,3 +62,15 @@ print(json.dumps(alerts, indent=4))
 print("\nSUMMARY")
 for category, patients in alerts.items():
     print(f"{category}: {len(patients)}")
+confirmation = input("\nSubmit assessment? (yes/no): ")
+
+if confirmation.lower() == "yes":
+    response = requests.post(
+        f"{BASE_URL}/submit-assessment",
+        headers=HEADERS,
+        json=alerts,
+        timeout=30
+    )
+
+    print("Submission status:", response.status_code)
+    print(json.dumps(response.json(), indent=4))
